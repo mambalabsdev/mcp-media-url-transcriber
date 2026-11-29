@@ -214,7 +214,7 @@ server.registerTool(
       "Give direct audio or video file links and your own Deepgram, AssemblyAI, Groq, or OpenAI key. Returns one row per file with the transcript, timestamped segments, language, and duration. Platform pages such as YouTube are refused. With no key it checks up to 3 files for free. Pay per event on Apify: 0.005 USD per media minute, plus your provider's bill.",
     annotations: {
       title: "Transcribe media file URLs on your own key",
-      readOnlyHint: true,
+      readOnlyHint: false,
       destructiveHint: false,
       idempotentHint: false,
       openWorldHint: true,
