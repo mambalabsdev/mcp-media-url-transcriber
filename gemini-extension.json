@@ -1,0 +1,25 @@
+{
+  "name": "mcp-media-url-transcriber",
+  "version": "1.0.3",
+  "description": "MCP server for Media URL Transcriber. Transcribe direct audio and video file links on your own speech to text key. Runs on Apify. Clay-ready output.",
+  "mcpServers": {
+    "mcp-media-url-transcriber": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mambalabsdev/mcp-media-url-transcriber"
+      ],
+      "env": {
+        "APIFY_TOKEN": "${APIFY_TOKEN}"
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "APIFY_TOKEN",
+      "description": "Apify API token from https://console.apify.com/account/integrations",
+      "envVar": "APIFY_TOKEN",
+      "sensitive": true
+    }
+  ]
+}
