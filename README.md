@@ -18,7 +18,7 @@ An MCP server for the Mamba Labs Media URL Transcriber actor on Apify. Turn medi
 
 ## What it does
 
-Give direct audio or video file links and your own Deepgram, AssemblyAI, Groq, or OpenAI key. The actor sends each file to that provider and returns one row per file with the transcript, timestamped segments, language, and duration. You pay your provider directly and pay this actor per media minute. It does not download from platforms such as YouTube or TikTok.
+Give direct audio or video file links and your own Deepgram, AssemblyAI, Groq, or OpenAI key. The actor sends each file to that provider and returns one row per file with the transcript, timestamped segments, language, and duration. Give keywords and each row also lists every segment that says one, with start and end seconds. You pay your provider directly and pay this actor per media minute. It does not download from platforms such as YouTube or TikTok.
 
 All of the work runs on Apify. This package is a thin client that starts the actor run, waits for it, and hands back the dataset rows.
 
@@ -84,6 +84,7 @@ Every buyer facing input of the actor. Omitted inputs take the actor's own defau
 | `language` | string | no | Optional. A language code such as en or de. Empty lets deepgram and assemblyai detect it; whisper models detect it on their own. |
 | `diarize` | boolean | no | yes or no (default no). Labels who spoke each segment. deepgram and assemblyai only; your provider may bill it as an add on. |
 | `include_segments` | boolean | no | yes (default) or no. Adds a list of segments with start and end seconds to each row. |
+| `keywords` | array | no | Optional. Words or phrases to find in each transcript, such as a brand, a competitor, or a product name. Each transcript row then gets keyword_hits_json: every segment that says one, with its start and end seconds. Whole words, case ignored, up to 50 phrases. Empty leaves keyword_hits_json null. No extra charge. |
 | `max_charge_usd` | string | no | Optional. No new file starts once this is used up. A transcript your provider already billed is still delivered, charged up to this amount, and the run then stops. It limits this actor's charge, not your provider's bill. |
 
 ## Pricing
@@ -95,7 +96,7 @@ Pay per event on Apify, billed to your Apify account. Prices in USD.
 | `media-minute`, one minute of media transcribed, rounded up per file | $0.005 | $0.00475 | $0.0045 | $0.00425 |
 | `apify-actor-start`, per run start | $0.003 | $0.003 | $0.003 | $0.003 |
 
-Refused, failed, and silent files, media checks with no key, and refused input are free. Mamba Labs pays the platform costs of the run. Mamba Labs pays the platform costs of the run, Apify proxy traffic included.
+Refused, failed, and silent files, media checks with no key, and refused input are free. Mamba Labs pays the platform costs of the run, Apify proxy traffic included.
 
 ## Full actor documentation
 

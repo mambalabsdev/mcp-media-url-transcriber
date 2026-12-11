@@ -211,7 +211,7 @@ server.registerTool(
   {
     title: "Transcribe media file URLs on your own key",
     description:
-      "Give direct audio or video file links and your own Deepgram, AssemblyAI, Groq, or OpenAI key. Returns one row per file with the transcript, timestamped segments, language, and duration. Platform pages such as YouTube are refused. With no key it checks up to 3 files for free. Pay per event on Apify: 0.005 USD per media minute, plus your provider's bill.",
+      "Give direct audio or video file links and your own Deepgram, AssemblyAI, Groq, or OpenAI key. Returns one row per file with the transcript, timestamped segments, language, and duration, plus keyword hits with start and end seconds when you give keywords. Platform pages such as YouTube are refused. With no key it checks up to 3 files for free. Pay per event on Apify: 0.005 USD per media minute, plus your provider's bill.",
     annotations: {
       title: "Transcribe media file URLs on your own key",
       readOnlyHint: false,
@@ -227,6 +227,7 @@ server.registerTool(
       language: z.string().optional().describe("Optional. A language code such as en or de. Empty lets deepgram and assemblyai detect it; whisper models detect it on their own."),
       diarize: z.boolean().optional().describe("yes or no (default no). Labels who spoke each segment. deepgram and assemblyai only; your provider may bill it as an add on."),
       include_segments: z.boolean().optional().describe("yes (default) or no. Adds a list of segments with start and end seconds to each row."),
+      keywords: z.array(z.string()).optional().describe("Optional. Words or phrases to find in each transcript, such as a brand, a competitor, or a product name. Each transcript row then gets keyword_hits_json: every segment that says one, with its start and end seconds. Whole words, case ignored, up to 50 phrases. Empty leaves keyword_hits_json null. No extra charge."),
       max_charge_usd: z.string().optional().describe("Optional. No new file starts once this is used up. A transcript your provider already billed is still delivered, charged up to this amount, and the run then stops. It limits this actor's charge, not your provider's bill."),
     },
   },
